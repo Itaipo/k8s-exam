@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis-storage-itaipollak
+spec:
+  containers:
+    - name: redis
+      image: redis:alpine
+      volumeMounts:
+        - name: redis-data
+          mountPath: /data/redis
+  volumes:
+    - name: redis-data
+      emptyDir: {}

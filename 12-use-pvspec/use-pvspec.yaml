@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: use-pvspec-itaipollak
+  labels:
+    run: use-pv
+spec:
+  containers:
+    - name: use-pv
+      image: nginx
+      resources: {}
+      volumeMounts:
+        - name: pv-storage
+          mountPath: /data
+  volumes:
+    - name: pv-storage
+      persistentVolumeClaim:
+        claimName: pvc-1
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
